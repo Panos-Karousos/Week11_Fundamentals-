@@ -8,6 +8,27 @@ This is your new Kedro project, which was generated using `kedro 1.8.0`.
 
 Take a look at the [Kedro documentation](https://docs.kedro.org) to get started.
 
+
+## Week 11 - Feature Engineering Pipeline
+I used the Spaceflights-Pandas starter and extended it by creating an additional feature engineering pipeline. I tried to follow the lecture examples and maintain the same structure as the original starter project.
+
+I created functions for feature selection and scaling while reusing the existing data splitting function. I used StandardScaler on the training data and then used the same transformation to the testing data to avoid data leakage.
+I updated the Data Catalog to include four new CSV datasets and registered the pipeline. There were some compatibility issues with the lecturer's original command due to using a newer version of Kedro. After adapting the command, all seven tasks ran successfully.
+Both feature selection and scaling worked successfully. However, I am still unsure whether both were needed, as the original pipeline already selected the features. This activity helped me understand how new nodes can be added to an existing Kedro project and how they work together.
+
+## Running the Feature Engineering Pipeline
+
+```bash
+kedro run --pipelines=data_processing,feature_engineering
+```
+
+## Visualising the Pipeline
+
+```bash
+kedro viz
+```
+
+
 ## Rules and guidelines
 
 In order to get the best out of the template:
