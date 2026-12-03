@@ -12,4 +12,5 @@ def register_pipelines() -> dict[str, Pipeline]:
     """
     pipelines = find_pipelines(raise_errors=True)
     pipelines["__default__"] = sum(pipelines.values())
+    pipelines["fe"] = pipelines["data_processing"] + pipelines["feature_engineering"]
     return pipelines
